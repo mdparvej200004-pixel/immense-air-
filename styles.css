@@ -6744,3 +6744,10 @@ img {
     letter-spacing: 0.14em;
   }
 }
+
+.footer-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+}
