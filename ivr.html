@@ -433,6 +433,155 @@
       .ivr-keypad-grid, .ivr-flow-grid, .ivr-industries-grid { grid-template-columns: 1fr; }
       .ivr-cta-banner { padding: 32px 22px; }
     }
+
+    /* IVR Phone Screen Call UI */
+    .ivr-phone-screen {
+      background: linear-gradient(180deg, #07193D 0%, #0B2559 55%, #112E6B 100%) !important;
+      color: #ffffff;
+    }
+    .ivr-phone-screen .phone-statusbar {
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .ivr-call-body {
+      padding: 10px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+    }
+    .ivr-call-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34D399;
+      margin-bottom: 10px;
+    }
+    .ivr-call-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 4px;
+      margin-bottom: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+    .ivr-call-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .ivr-call-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+    .ivr-call-num {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 10px;
+    }
+    .ivr-voice-bubble {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: left;
+      margin-bottom: 10px;
+    }
+    .ivr-voice-bubble-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #FF8C5A;
+      margin-bottom: 4px;
+    }
+    .ivr-voice-bubble p {
+      margin: 0;
+      font-size: 11.2px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .ivr-phone-keys {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .ivr-phone-key {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .ivr-phone-key:hover,
+    .ivr-phone-key.is-active {
+      background: #FF5100;
+      border-color: #FF5100;
+    }
+    .ivr-phone-key-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ivr-phone-key-txt {
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .ivr-phone-status {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.24);
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+    .ivr-phone-status strong {
+      color: #34D399;
+    }
+    .ivr-call-end {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #EF4444;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+    }
   </style>
 </head>
 <body>
@@ -472,27 +621,30 @@
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="products-hero-section">
+    <!-- Hero Section (Phone Preview Frame + Left & Right Popout Cards) -->
+    <section class="hero-section">
       <div class="container">
-        <div class="products-hero-card ivr-hero-card">
+        <div class="hero-card" id="heroCard">
           <div class="hero-grid-pattern" aria-hidden="true"></div>
           <div class="hero-glow hero-glow--blue" aria-hidden="true"></div>
           <div class="hero-glow hero-glow--orange" aria-hidden="true"></div>
 
-          <div class="ivr-hero-grid">
-            <div class="ivr-hero-left">
+          <div class="hero-grid">
+            <div class="hero-content">
               <div class="hero-badge">
                 <span class="badge-dot" aria-hidden="true"></span>
                 <span>ENTERPRISE CLOUD IVR &#183; ZERO HARDWARE</span>
               </div>
-              <h1 class="products-hero-title">
+
+              <h1 class="hero-title">
                 <span class="title-primary">Never Miss a Lead</span>
                 <span class="title-accent">With Smart Cloud IVR.</span>
               </h1>
-              <p class="products-hero-sub">
-                Greet every caller with a professional studio welcome message, route calls intelligently to the right department, record every conversation, and sync leads directly to your CRM &#8212; with zero hardware setup.
+
+              <p class="hero-subtitle">
+                Greet callers with a studio welcome message, route calls automatically to the right team, record every conversation, and sync leads directly to your CRM.
               </p>
+
               <div class="ivr-hero-actions">
                 <a href="./contact.html" class="btn-primary-orange">
                   <span>Launch Cloud IVR</span>
@@ -505,72 +657,110 @@
                   <span>Explore Features &#8595;</span>
                 </a>
               </div>
-              <div class="ivr-trust-row">
-                <span class="ivr-trust-item"><span class="ivr-trust-dot"></span>99.9% Call Uptime</span>
-                <span class="ivr-trust-item"><span class="ivr-trust-dot"></span>1800 Toll-Free &amp; Virtual Numbers</span>
-                <span class="ivr-trust-item"><span class="ivr-trust-dot"></span>Live Call Recording</span>
-              </div>
             </div>
 
-            <!-- Interactive Live IVR Simulator -->
-            <div class="ivr-sim-card">
-              <div class="ivr-sim-header">
-                <div class="ivr-sim-caller">
-                  <div class="ivr-sim-avatar">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                  </div>
-                  <div>
-                    <div class="ivr-sim-title">Immense Air Cloud IVR</div>
-                    <div class="ivr-sim-sub">Interactive Call Menu Demo &#8212; Tap a Key</div>
+            <div class="hero-visual">
+              <div class="phone-stage">
+                <!-- Left Pop-out Card OUTSIDE the Phone -->
+                <div class="popout-stack popout-stack--left" data-channel="ivr">
+                  <div class="popout-card">
+                    <div class="popout-connector"></div>
+                    <div class="popout-card-row">
+                      <div>
+                        <div class="popout-kicker">Zero Hardware</div>
+                        <div class="popout-title">Smart Call Routing &amp; Recording</div>
+                      </div>
+                      <span class="popout-icon-circle popout-icon-circle--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                      </span>
+                    </div>
+                    <div class="popout-kicker" style="margin-bottom:0">Auto-route calls to available agents with 100% cloud call recording.</div>
                   </div>
                 </div>
-                <span class="ivr-live-badge"><span class="ivr-live-dot"></span>Active Call</span>
-              </div>
 
-              <div class="ivr-prompt-box">
-                <div class="ivr-prompt-label">
-                  <span>AUTOMATED VOICE GREETING</span>
-                  <span id="ivrSimTimer">00:14</span>
+                <!-- Center Phone Preview Frame -->
+                <div class="phone-mockup">
+                  <div class="phone-notch"></div>
+                  <div class="phone-screen ivr-phone-screen">
+                    <div class="phone-statusbar">
+                      <span>9:41</span>
+                      <span class="statusbar-icons">5G &#183; 100%</span>
+                    </div>
+
+                    <div class="ivr-call-body">
+                      <div class="ivr-call-pill"><span class="ivr-live-dot"></span>Cloud IVR &#183; 00:18</div>
+                      <div class="ivr-call-avatar">
+                        <img src="./assets/immense-air-logo.jpg" alt="Immense Air" />
+                      </div>
+                      <div class="ivr-call-name">Immense Air</div>
+                      <div class="ivr-call-num">1800-XXX-XXXX &#183; Toll-Free</div>
+
+                      <div class="ivr-voice-bubble">
+                        <div class="ivr-voice-bubble-lbl">Live IVR Greeting (Tap a Key)</div>
+                        <p id="ivrPromptText">"Welcome to Immense Air! Press 1 for Sales, 2 for Support, 3 for Billing, or 0 for an Executive."</p>
+                      </div>
+
+                      <div class="ivr-phone-keys">
+                        <button type="button" class="ivr-phone-key is-active" data-route="Sales Team" data-msg="Connecting you to Sales Specialist... Recording ON &amp; lead synced to CRM.">
+                          <span class="ivr-phone-key-num">1</span>
+                          <span class="ivr-phone-key-txt">Sales</span>
+                        </button>
+                        <button type="button" class="ivr-phone-key" data-route="Support Desk" data-msg="Routing to 24x7 Support Desk... Priority ticket #IA-4920 created.">
+                          <span class="ivr-phone-key-num">2</span>
+                          <span class="ivr-phone-key-txt">Support</span>
+                        </button>
+                        <button type="button" class="ivr-phone-key" data-route="Billing Team" data-msg="Connecting to Accounts &amp; DLT Billing... WhatsApp invoice link ready.">
+                          <span class="ivr-phone-key-num">3</span>
+                          <span class="ivr-phone-key-txt">Billing</span>
+                        </button>
+                        <button type="button" class="ivr-phone-key" data-route="Account Mgr" data-msg="Direct transfer to your Dedicated Account Manager with caller history.">
+                          <span class="ivr-phone-key-num">0</span>
+                          <span class="ivr-phone-key-txt">Agent</span>
+                        </button>
+                      </div>
+
+                      <div class="ivr-phone-status">
+                        <span>Routed: <strong id="ivrRouteTarget">Sales Team</strong></span>
+                        <span>REC &#9679;</span>
+                      </div>
+
+                      <div class="ivr-call-end" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1 0-1.36C3.36 8.68 7.45 7 12 7s8.64 1.68 11.71 4.72c.38.38.38 1 0 1.36l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <p class="ivr-prompt-text" id="ivrPromptText">
-                  "Welcome to Immense Air! Press 1 for Sales &amp; Pricing, Press 2 for Customer Support, Press 3 for Billing, or Press 0 to speak with an executive."
-                </p>
-              </div>
 
-              <div class="ivr-keypad-grid">
-                <button type="button" class="ivr-key-btn is-active" data-key="1" data-route="Sales Team (Round-Robin)" data-msg="Connecting you to our Sales Specialist... Auto-recording enabled &amp; lead logged in CRM.">
-                  <span class="ivr-key-num">1</span>
-                  <span class="ivr-key-info">
-                    <strong>Sales &amp; Pricing</strong>
-                    <span>Instant Lead Routing</span>
-                  </span>
-                </button>
-                <button type="button" class="ivr-key-btn" data-key="2" data-route="24&#215;7 Tech Support Desk" data-msg="Routing to Customer Support Desk... Ticket #IA-4920 created automatically.">
-                  <span class="ivr-key-num">2</span>
-                  <span class="ivr-key-info">
-                    <strong>Support Desk</strong>
-                    <span>Priority Queue</span>
-                  </span>
-                </button>
-                <button type="button" class="ivr-key-btn" data-key="3" data-route="Accounts &amp; Billing" data-msg="Connecting to Billing &amp; DLT Accounts... WhatsApp invoice link ready on request.">
-                  <span class="ivr-key-num">3</span>
-                  <span class="ivr-key-info">
-                    <strong>Billing &amp; DLT</strong>
-                    <span>Accounts Team</span>
-                  </span>
-                </button>
-                <button type="button" class="ivr-key-btn" data-key="0" data-route="Senior Account Manager" data-msg="Direct transfer to your Dedicated Account Manager with caller history popup.">
-                  <span class="ivr-key-num">0</span>
-                  <span class="ivr-key-info">
-                    <strong>Talk to Agent</strong>
-                    <span>Direct Transfer</span>
-                  </span>
-                </button>
-              </div>
+                <!-- Right Pop-out Cards OUTSIDE the Phone (Top & Bottom) -->
+                <div class="popout-stack popout-stack--right" data-channel="ivr">
+                  <div class="popout-card">
+                    <div class="popout-connector"></div>
+                    <div class="popout-card-row">
+                      <div>
+                        <div class="popout-kicker">1800 Toll-Free</div>
+                        <div class="popout-title">Multi-Level IVR Menu</div>
+                      </div>
+                      <span class="popout-icon-circle popout-icon-circle--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                      </span>
+                    </div>
+                    <div class="popout-kicker" style="margin-bottom:0">Greet callers with custom brand voice menus in Hindi, English &amp; regional languages.</div>
+                  </div>
 
-              <div class="ivr-route-status">
-                <div>Routed To: <span id="ivrRouteTarget">Sales Team (Round-Robin)</span></div>
-                <div>Recording: <span>ON</span></div>
+                  <div class="popout-card">
+                    <div class="popout-connector"></div>
+                    <div class="popout-card-row">
+                      <div>
+                        <div class="popout-kicker">CRM &amp; WhatsApp Sync</div>
+                        <div class="popout-title">Instant Lead Follow-Up</div>
+                      </div>
+                      <span class="popout-icon-circle popout-icon-circle--orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                      </span>
+                    </div>
+                    <div class="popout-kicker" style="margin-bottom:0">Auto-trigger WhatsApp &amp; SMS follow-ups after every answered or missed call.</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -803,7 +993,7 @@
       }
 
       // Interactive IVR Demo Buttons
-      const keyBtns = document.querySelectorAll('.ivr-key-btn');
+      const keyBtns = document.querySelectorAll('.ivr-phone-key');
       const promptText = document.getElementById('ivrPromptText');
       const routeTarget = document.getElementById('ivrRouteTarget');
       keyBtns.forEach((btn) => {
