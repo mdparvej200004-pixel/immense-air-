@@ -699,6 +699,47 @@
     .popout-card.is-ivr-active .ivr-key-badge {
       background: #FF5100;
     }
+
+    /* Dynamic SVG Connector Lines from Cards (1,2,3,9) directly to Dialer Keys (1,2,3,9) */
+    .phone-stage--ivr {
+      position: relative;
+    }
+    .phone-stage--ivr .popout-connector {
+      display: none !important;
+    }
+    .ivr-connector-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
+      overflow: visible;
+    }
+    .ivr-conn-path {
+      fill: none;
+      stroke: #FF5100;
+      stroke-width: 1.8;
+      stroke-dasharray: 4 4;
+      opacity: 0.72;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+    .ivr-conn-path.is-active {
+      stroke-width: 2.6;
+      opacity: 1;
+      stroke-dasharray: none;
+    }
+    .ivr-conn-dot {
+      fill: #FF5100;
+      stroke: #ffffff;
+      stroke-width: 1.8;
+    }
+    .popout-stack--ivr-left,
+    .popout-stack--ivr-right {
+      gap: 96px !important;
+      padding-top: 90px !important;
+      padding-bottom: 40px !important;
+    }
   </style>
 </head>
 <body>
@@ -777,7 +818,8 @@
             </div>
 
             <div class="hero-visual">
-              <div class="phone-stage">
+              <div class="phone-stage phone-stage--ivr" id="ivrPhoneStage">
+                <svg class="ivr-connector-svg" id="ivrConnectorSvg" aria-hidden="true"></svg>
                 <!-- Left Pop-out Cards OUTSIDE the Phone (Press 1: Sales & Press 2: HR) -->
                 <div class="popout-stack popout-stack--left popout-stack--ivr-left" data-channel="ivr">
                   <div class="popout-card" data-ivr-card="1">
@@ -1181,6 +1223,7 @@
         if (statusTxt) statusTxt.textContent = show ? 'In-Call \u00b7 Keypad' : 'SIM 1 Calling...';
         if (toastEl && !show) toastEl.textContent = 'Incoming Cloud IVR Call';
         if (toastEl && show) toastEl.textContent = '1 Sales \u00b7 2 HR \u00b7 3 Support \u00b7 9 Billing';
+        requestAnimationFrame(drawIvrConnectors);
       }
 
       function highlightKey(key) {
@@ -1215,6 +1258,58 @@
           highlightKey(card.getAttribute('data-ivr-card'));
         });
       });
+
+
+      // Draw exact SVG dashed connector lines from each card (1, 2, 3, 9) directly to dialer keys (1, 2, 3, 9)
+      const stageEl = document.getElementById('ivrPhoneStage');
+      const svgEl = document.getElementById('ivrConnectorSvg');
+      let activeKey = null;
+
+      function drawIvrConnectors() {
+        if (!stageEl || !svgEl) return;
+        if (!showingKeypad) {
+          svgEl.innerHTML = '';
+          return;
+        }
+        const stageRect = stageEl.getBoundingClientRect();
+        if (stageRect.width === 0 || stageRect.height === 0) return;
+
+        const scaleX = stageEl.offsetWidth / stageRect.width;
+        const scaleY = stageEl.offsetHeight / stageRect.height;
+
+        const pairs = [
+          { key: '1', side: 'left' },
+          { key: '2', side: 'left' },
+          { key: '3', side: 'right' },
+          { key: '9', side: 'right' },
+        ];
+
+        let html = '';
+        pairs.forEach(({ key, side }) => {
+          const card = stageEl.querySelector('[data-ivr-card="' + key + '"]');
+          const btn = stageEl.querySelector('.ivr-numpad-btn[data-key="' + key + '"] strong');
+          if (!card || !btn) return;
+          const cRect = card.getBoundingClientRect();
+          const bRect = btn.getBoundingClientRect();
+          if (bRect.width === 0) return;
+
+          const x1 = ((side === 'left' ? cRect.right : cRect.left) - stageRect.left) * scaleX;
+          const y1 = ((cRect.top + cRect.height / 2) - stageRect.top) * scaleY;
+          const x2 = ((side === 'left' ? bRect.left - 6 : bRect.right + 6) - stageRect.left) * scaleX;
+          const y2 = ((bRect.top + bRect.height / 2) - stageRect.top) * scaleY;
+
+          const midX = side === 'left' ? x1 + (x2 - x1) * 0.45 : x1 - (x1 - x2) * 0.45;
+          const isAct = activeKey === key ? ' is-active' : '';
+          const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${midX.toFixed(1)} ${y1.toFixed(1)}, ${midX.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          html += `<path class="ivr-conn-path${isAct}" d="${d}" />`;
+          html += `<circle class="ivr-conn-dot" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4" />`;
+          html += `<circle class="ivr-conn-dot" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4.5" />`;
+        });
+        svgEl.innerHTML = html;
+      }
+
+      window.addEventListener('resize', drawIvrConnectors);
+      setTimeout(drawIvrConnectors, 120);
 
       // Start on Keypad screen (2nd image) and alternate smoothly
       setKeypadMode(true);
