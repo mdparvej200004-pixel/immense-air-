@@ -6623,24 +6623,46 @@ img {
   justify-content: center;
 }
 
-/* Compact 2-Column Side-by-Side Footer on Phone */
+/* Compact 2-Column Side-by-Side Footer on Phone (Immense Brand | Certifications on top row) */
 @media (max-width: 600px) {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 24px 16px !important;
+    gap: 22px 14px !important;
+    align-items: start;
   }
-  .footer-brand-col,
+  .footer-brand-col {
+    grid-column: 1 !important;
+    order: 1;
+  }
   .footer-col--certs {
-    grid-column: 1 / -1;
+    grid-column: 2 !important;
+    order: 2;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-col:not(.footer-col--certs) {
+    order: 3;
+  }
+  .footer-col--certs .footer-cert-badges {
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .footer-col--certs .footer-cert-img--soc2 {
+    height: 48px;
+  }
+  .footer-col--certs .footer-cert-img--iso {
+    height: 40px;
   }
   .footer-col-title {
     margin-bottom: 10px;
-    font-size: 12px;
+    font-size: 11.5px;
   }
   .footer-col-list {
     gap: 8px;
   }
   .footer-link {
-    font-size: 13.5px;
+    font-size: 13px;
   }
 }
