@@ -6622,3 +6622,25 @@ img {
 .footer-col--certs .footer-cert-badges {
   justify-content: center;
 }
+
+/* Compact 2-Column Side-by-Side Footer on Phone */
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px 16px !important;
+  }
+  .footer-brand-col,
+  .footer-col--certs {
+    grid-column: 1 / -1;
+  }
+  .footer-col-title {
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .footer-col-list {
+    gap: 8px;
+  }
+  .footer-link {
+    font-size: 13.5px;
+  }
+}
