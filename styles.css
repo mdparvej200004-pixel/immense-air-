@@ -6751,3 +6751,24 @@ img {
   gap: 10px !important;
   text-decoration: none !important;
 }
+
+/* Fast Loading & Silky Smooth Scrolling Performance */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+img {
+  content-visibility: auto;
+}
+.ticker-track {
+  will-change: transform;
+}
+section:not(.hero-section):not(.products-hero-section) {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 600px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
