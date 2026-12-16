@@ -6689,3 +6689,18 @@ img {
     padding-right: 56px;
   }
 }
+
+/* Larger & Bolder Hero Typography on Wide Desktop */
+@media (min-width: 1025px) {
+  .hero-title {
+    font-size: clamp(42px, 3.6vw, 56px) !important;
+    font-weight: 800 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.032em !important;
+  }
+  .hero-subtitle {
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    line-height: 1.65 !important;
+  }
+}
