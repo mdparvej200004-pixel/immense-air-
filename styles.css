@@ -6704,3 +6704,43 @@ img {
     line-height: 1.65 !important;
   }
 }
+
+/* Navbar Brand Logo + IMMENSE AIR PVT. LTD. Lockup */
+.brand-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+}
+.brand-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.brand-name-main {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0B2559;
+  white-space: nowrap;
+}
+.brand-name-accent {
+  color: #FF5100;
+}
+.brand-name-sub {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #64748B;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .brand-name-main {
+    font-size: 16px;
+  }
+  .brand-name-sub {
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+}
