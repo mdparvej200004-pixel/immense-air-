@@ -6608,3 +6608,17 @@ img {
     height: 62px;
   }
 }
+
+.footer-col--certs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.footer-col--certs .footer-col-title {
+  text-align: center;
+  width: 100%;
+}
+.footer-col--certs .footer-cert-badges {
+  justify-content: center;
+}
