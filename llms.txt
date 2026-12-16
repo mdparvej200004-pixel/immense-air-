@@ -12,15 +12,15 @@
 
 ## Core Products & Pages
 - [Home](https://www.immenseair.in/): Omnichannel communication platform overview and interactive channel previews.
-- [All Products](https://www.immenseair.in/products.html): Complete suite of enterprise messaging and voice products.
-- [Bulk SMS](https://www.immenseair.in/sms.html): High-speed DLT-compliant Promotional, Transactional, Sub-2s OTP, and Personalized SMS with HTTP & SMPP APIs.
-- [RCS Business Messaging](https://www.immenseair.in/rcs.html): Google Jibe Verified Blue Tick RCS messaging with rich media cards, swipeable carousels, CTA buttons, and automatic SMS fallback.
-- [Meta WhatsApp Business API](https://www.immenseair.in/whatsapp.html): Official Meta Cloud API with zero monthly rental fees, Green Tick verification assistance, broadcasts, WhatsApp Catalogs, Flows, and AI chatbots.
-- [Cloud IVR](https://www.immenseair.in/ivr.html): Zero-hardware 1800 Toll-Free & virtual numbers, multi-level IVR menus, smart call routing, 100% cloud call recording, and CRM/WhatsApp sync.
-- [About Us](https://www.immenseair.in/about.html): Our journey from 2020 (Evershine Mall, Malad) to 9 Business Bay, Malad West, Mumbai, founded by Mr. Dilip Jain.
-- [Contact Us](https://www.immenseair.in/contact.html): Book a free live demo, request custom volume pricing, or get DLT & API onboarding support.
+- [All Products](https://www.immenseair.in/products): Complete suite of enterprise messaging and voice products.
+- [Bulk SMS](https://www.immenseair.in/sms): High-speed DLT-compliant Promotional, Transactional, Sub-2s OTP, and Personalized SMS with HTTP & SMPP APIs.
+- [RCS Business Messaging](https://www.immenseair.in/rcs): Google Jibe Verified Blue Tick RCS messaging with rich media cards, swipeable carousels, CTA buttons, and automatic SMS fallback.
+- [Meta WhatsApp Business API](https://www.immenseair.in/whatsapp): Official Meta Cloud API with zero monthly rental fees, Green Tick verification assistance, broadcasts, WhatsApp Catalogs, Flows, and AI chatbots.
+- [Cloud IVR](https://www.immenseair.in/ivr): Zero-hardware 1800 Toll-Free & virtual numbers, multi-level IVR menus, smart call routing, 100% cloud call recording, and CRM/WhatsApp sync.
+- [About Us](https://www.immenseair.in/about): Our journey from 2020 (Evershine Mall, Malad) to 9 Business Bay, Malad West, Mumbai, founded by Mr. Dilip Jain.
+- [Contact Us](https://www.immenseair.in/contact): Book a free live demo, request custom volume pricing, or get DLT & API onboarding support.
 
 ## Legal & Policies
-- [Privacy Policy](https://www.immenseair.in/privacy.html): Enterprise data protection and privacy practices.
-- [Terms & Conditions](https://www.immenseair.in/terms.html): Terms governing the use of Immense Air services.
+- [Privacy Policy](https://www.immenseair.in/privacy): Enterprise data protection and privacy practices.
+- [Terms & Conditions](https://www.immenseair.in/terms): Terms governing the use of Immense Air services.
 - [XML Sitemap](https://www.immenseair.in/sitemap.xml): Machine-readable index of all public pages.
