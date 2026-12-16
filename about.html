@@ -4,122 +4,415 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About Us &#8212; Immense Air</title>
-  <meta name="description" content="Learn about Immense Air — India's enterprise CPaaS &amp; omnichannel communication platform powering Bulk SMS, RCS Messaging, Meta WhatsApp Business API, Cloud IVR, OBD Voice Blast, and SMPP Gateway." />
+  <meta name="description" content="From a small beginning in 2020 to Immense Air Private Limited — discover the vision of Mr. Dilip Jain, our milestones, and our journey in enterprise communication." />
   <link rel="icon" href="./assets/immense-air-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <style>
-    .about-section { padding: 48px 0 64px; }
-    .about-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-      margin: 28px 0 48px;
+    .about-page-wrap {
+      padding: 28px 0 80px;
     }
-    .about-stat-card {
+
+    /* Founder Vision Banner */
+    .vision-banner {
       background: #ffffff;
       border: 1px solid rgba(11, 37, 89, 0.08);
-      border-radius: 20px;
-      padding: 26px 22px;
-      box-shadow: 0 8px 24px rgba(11, 37, 89, 0.05);
-      text-align: center;
-    }
-    .about-stat-num {
-      font-size: 34px;
-      font-weight: 800;
-      color: #FF5100;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-    .about-stat-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: #0B2559;
-    }
-    .about-grid {
+      border-radius: 28px;
+      padding: 40px 38px;
+      box-shadow: 0 14px 40px rgba(11, 37, 89, 0.06);
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      margin-bottom: 48px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 56px;
+      position: relative;
+      overflow: hidden;
     }
-    .about-card {
-      background: #ffffff;
-      border: 1px solid rgba(11, 37, 89, 0.08);
-      border-radius: 24px;
-      padding: 34px 30px;
-      box-shadow: 0 10px 30px rgba(11, 37, 89, 0.05);
+    .vision-banner::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 81, 0, 0.12), transparent 70%);
+      pointer-events: none;
     }
-    .about-card--dark {
-      background: #0B2559;
-      color: #ffffff;
-      border-color: transparent;
-    }
-    .about-card h2 {
-      margin: 0 0 14px;
-      font-size: 24px;
+    .vision-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 700;
-      color: #0B2559;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FF5100;
+      background: rgba(255, 81, 0, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
-    .about-card--dark h2 { color: #ffffff; }
-    .about-card p {
+    .vision-banner h2 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 2.5vw, 32px);
+      font-weight: 800;
+      color: #0B2559;
+      line-height: 1.2;
+    }
+    .vision-banner p {
       margin: 0 0 14px;
       font-size: 15.5px;
+      line-height: 1.75;
+      color: #475569;
+    }
+    .vision-banner p:last-child {
+      margin-bottom: 0;
+    }
+    .founder-card {
+      background: linear-gradient(145deg, #0B2559 0%, #143B85 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 30px 26px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 18px 36px rgba(11, 37, 89, 0.22);
+    }
+    .founder-quote-mark {
+      font-size: 48px;
+      line-height: 0.8;
+      color: #FF5100;
+      font-family: Georgia, serif;
+      margin-bottom: 10px;
+    }
+    .founder-card blockquote {
+      margin: 0 0 20px;
+      font-size: 16px;
+      line-height: 1.65;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .founder-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 16px;
+    }
+    .founder-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FF5100;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .founder-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .founder-role {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Section Header */
+    .journey-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+    .journey-header h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 800;
+      color: #0B2559;
+      letter-spacing: -0.02em;
+    }
+    .journey-header p {
+      margin: 0;
+      font-size: 16px;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    /* Unique Vertical Winding Journey Timeline */
+    .journey-timeline {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto 72px;
+      padding: 12px 0;
+    }
+    .journey-timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #FF5100 0%, #0B2559 50%, #FF5100 100%);
+      border-radius: 999px;
+      opacity: 0.22;
+    }
+    .journey-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 72px 1fr;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+    .journey-step:last-child {
+      margin-bottom: 0;
+    }
+    .journey-node {
+      grid-column: 2;
+      justify-self: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #FF5100;
+      box-shadow: 0 0 0 6px rgba(255, 81, 0, 0.12), 0 8px 18px rgba(11, 37, 89, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #0B2559;
+      z-index: 2;
+    }
+    .journey-step--navy .journey-node {
+      border-color: #0B2559;
+      box-shadow: 0 0 0 6px rgba(11, 37, 89, 0.1), 0 8px 18px rgba(11, 37, 89, 0.12);
+    }
+    .journey-card {
+      background: #ffffff;
+      border: 1px solid rgba(11, 37, 89, 0.08);
+      border-radius: 22px;
+      padding: 26px 26px 24px;
+      box-shadow: 0 10px 28px rgba(11, 37, 89, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .journey-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(11, 37, 89, 0.11);
+    }
+    .journey-step--left .journey-card {
+      grid-column: 1;
+      text-align: left;
+    }
+    .journey-step--right .journey-card {
+      grid-column: 3;
+      text-align: left;
+    }
+    .journey-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      background: rgba(255, 81, 0, 0.1);
+      color: #FF5100;
+    }
+    .journey-step--navy .journey-badge {
+      background: rgba(11, 37, 89, 0.09);
+      color: #0B2559;
+    }
+    .journey-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0B2559;
+      line-height: 1.3;
+    }
+    .journey-card p {
+      margin: 0;
+      font-size: 14.8px;
       line-height: 1.7;
       color: #475569;
     }
-    .about-card--dark p { color: rgba(255, 255, 255, 0.85); }
-    .about-pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin-top: 24px;
+    .journey-card--highlight {
+      background: linear-gradient(135deg, #0B2559 0%, #133880 100%);
+      border-color: transparent;
+      color: #ffffff;
     }
-    .about-pillar {
+    .journey-card--highlight h3 {
+      color: #ffffff;
+    }
+    .journey-card--highlight p {
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .journey-card--highlight .journey-badge {
+      background: rgba(255, 81, 0, 0.22);
+      color: #FF8C5A;
+    }
+
+    /* Where We Stand Today */
+    .stand-today-card {
       background: #F8FAFC;
       border: 1px solid rgba(11, 37, 89, 0.08);
-      border-radius: 18px;
-      padding: 24px 22px;
+      border-radius: 28px;
+      padding: 44px 38px;
+      margin-bottom: 48px;
     }
-    .about-pillar h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 700;
+    .stand-today-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .stand-today-card h2 {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 2.6vw, 34px);
+      font-weight: 800;
       color: #0B2559;
     }
-    .about-pillar p {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.6;
+    .stand-today-card p {
+      margin: 0 0 14px;
+      font-size: 15.5px;
+      line-height: 1.75;
       color: #475569;
     }
-    .about-cta-box {
-      margin-top: 48px;
-      background: linear-gradient(135deg, #0B2559 0%, #133880 100%);
+    .stand-today-card p:last-child {
+      margin-bottom: 0;
+    }
+    .services-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .service-pill-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(11, 37, 89, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: #0B2559;
+      font-weight: 700;
+      font-size: 14.5px;
+      box-shadow: 0 4px 14px rgba(11, 37, 89, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .service-pill-box:hover {
+      transform: translateY(-2px);
+      border-color: #FF5100;
+    }
+    .service-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #FF5100;
+      flex-shrink: 0;
+    }
+    .trust-note {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: #ffffff;
+      border-left: 4px solid #0B2559;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #334155;
+    }
+
+    /* Looking Ahead Banner */
+    .looking-ahead-box {
+      background: linear-gradient(135deg, #0B2559 0%, #133880 65%, #1E4699 100%);
       border-radius: 28px;
-      padding: 44px 36px;
+      padding: 48px 40px;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 28px;
       flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
     }
-    .about-cta-box h2 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      font-weight: 700;
+    .looking-ahead-box::before {
+      content: "";
+      position: absolute;
+      right: -60px;
+      bottom: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 81, 0, 0.28), transparent 70%);
+      pointer-events: none;
     }
-    .about-cta-box p {
-      margin: 0;
-      color: rgba(255, 255, 255, 0.85);
+    .looking-ahead-content {
+      max-width: 640px;
+      position: relative;
+      z-index: 1;
+    }
+    .looking-ahead-content h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .looking-ahead-content p {
+      margin: 0 0 18px;
       font-size: 15.5px;
-      max-width: 560px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.88);
     }
+    .looking-ahead-tagline {
+      display: inline-block;
+      font-size: 15px;
+      font-weight: 800;
+      color: #FF8C5A;
+      letter-spacing: 0.01em;
+    }
+
     @media (max-width: 900px) {
-      .about-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-grid, .about-pillars { grid-template-columns: 1fr; }
+      .vision-banner,
+      .stand-today-grid {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+      }
+      .journey-timeline::before {
+        left: 24px;
+        transform: none;
+      }
+      .journey-step {
+        grid-template-columns: 48px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .journey-node {
+        grid-column: 1;
+        width: 44px;
+        height: 44px;
+        font-size: 12px;
+      }
+      .journey-step--left .journey-card,
+      .journey-step--right .journey-card {
+        grid-column: 2;
+      }
+      .services-pill-grid {
+        grid-template-columns: 1fr;
+      }
+      .looking-ahead-box {
+        padding: 34px 24px;
+      }
     }
   </style>
 </head>
@@ -171,89 +464,178 @@
           <div class="products-hero-inner">
             <div class="hero-badge">
               <span class="badge-dot" aria-hidden="true"></span>
-              <span>ABOUT IMMENSE AIR</span>
+              <span>ABOUT US</span>
             </div>
             <h1 class="products-hero-title">
-              <span class="title-primary">Powering India's Fastest</span>
-              <span class="title-accent">Omnichannel Communication.</span>
+              <span class="title-primary">From a Small Beginning</span>
+              <span class="title-accent">to a Growing Enterprise.</span>
             </h1>
             <p class="products-hero-sub">
-              Immense Air is an enterprise CPaaS and business messaging platform built to help brands connect with customers instantly across Bulk SMS, RCS Messaging, Meta WhatsApp Business API, Cloud IVR, OBD Voice Blast, and SMPP Gateway.
+              Every successful journey begins with a vision. Discover how Immense evolved from a humble start in 2020 into <strong>Immense Air Private Limited</strong> &#8212; a trusted name in enterprise communication solutions.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Content -->
-    <section class="about-section">
+    <section class="about-page-wrap">
       <div class="container">
-        <div class="about-stats-grid">
-          <div class="about-stat-card">
-            <div class="about-stat-num">99.9%</div>
-            <div class="about-stat-label">DLT Delivery Uptime</div>
-          </div>
-          <div class="about-stat-card">
-            <div class="about-stat-num">&lt; 2s</div>
-            <div class="about-stat-label">OTP &amp; Alert Latency</div>
-          </div>
-          <div class="about-stat-card">
-            <div class="about-stat-num">6+</div>
-            <div class="about-stat-label">Unified Telecom Channels</div>
-          </div>
-          <div class="about-stat-card">
-            <div class="about-stat-num">24&#215;7</div>
-            <div class="about-stat-label">Dedicated Support &amp; DLT Help</div>
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-card">
-            <h2>Who We Are</h2>
-            <p>
-              <strong>Immense Air</strong> was founded with a clear goal: to simplify enterprise customer communication for Indian businesses of every size &#8212; from fast-growing startups and real estate developers to healthcare chains, fintechs, e-commerce brands, and educational institutions.
-            </p>
-            <p>
-              Instead of juggling multiple vendors for SMS, WhatsApp, RCS, and voice calls, Immense Air brings direct Tier-1 telecom connectivity, Official Meta WhatsApp Cloud API, and Google Jibe RCS under one reliable, high-speed platform.
-            </p>
-          </div>
-
-          <div class="about-card about-card--dark">
-            <h2>Our Mission</h2>
-            <p>
-              We believe every brand message &#8212; whether it is a critical 2-second login OTP, a verified Blue Tick RCS product carousel, or a WhatsApp order update &#8212; should reach the customer with zero friction, transparent pricing, and measurable ROI.
-            </p>
-            <p>
-              Our team handles end-to-end onboarding including TRAI DLT entity &amp; template approvals, Meta Green Tick verification, RCS brand verification, and developer API integrations so your team can focus on growth.
-            </p>
-          </div>
-        </div>
-
-        <h2 style="font-size:28px;font-weight:700;color:#0B2559;margin:0 0 8px;">Why Businesses Choose Immense Air</h2>
-        <p style="font-size:15.5px;color:#475569;margin:0 0 20px;">Built for speed, compliance, and high conversion across every customer touchpoint.</p>
-
-        <div class="about-pillars">
-          <div class="about-pillar">
-            <h3>Direct Operator Routes</h3>
-            <p>Multi-operator failover and direct SMPP/HTTP routes ensure sub-2-second OTP delivery and maximum inbox placement across India.</p>
-          </div>
-          <div class="about-pillar">
-            <h3>Official Meta &amp; Google RCS</h3>
-            <p>Launch verified Green Tick WhatsApp chatbots and Blue Tick RCS rich carousels with zero hidden monthly rental charges.</p>
-          </div>
-          <div class="about-pillar">
-            <h3>Hands-On DLT &amp; API Support</h3>
-            <p>Fast 15&#8211;20 minute DLT header/template guidance, ready REST APIs, webhooks, and dedicated account managers whenever you need help.</p>
-          </div>
-        </div>
-
-        <div class="about-cta-box">
+        <!-- Vision & Founder -->
+        <div class="vision-banner">
           <div>
-            <h2>Ready to scale your customer outreach?</h2>
-            <p>Talk to our Immense Air specialists for a free live demo, custom volume pricing, or instant API sandbox access.</p>
+            <span class="vision-kicker">The Foundation &#183; Est. 2020</span>
+            <h2>Built on Vision, Dedication &amp; Long-Term Relationships</h2>
+            <p>
+              Every successful journey begins with a vision. The journey of <strong>Immense</strong> began in <strong>2020</strong> with the vision of <strong>Mr. Dilip Jain</strong>, who laid the foundation of <strong>Immense Smart Solution</strong>.
+            </p>
+            <p>
+              What started as a small business initiative in the real estate sector gradually evolved into a growing business with a broader vision, new opportunities, and a commitment to building long-term relationships.
+            </p>
           </div>
-          <a href="./contact.html" class="btn-primary-orange">
-            <span>Book a Free Demo</span>
+
+          <div class="founder-card">
+            <div class="founder-quote-mark">&#8220;</div>
+            <blockquote>
+              Built on Vision. Driven by Growth. Focused on the Future &#8212; delivering reliable enterprise communication that helps businesses connect faster and grow stronger.
+            </blockquote>
+            <div class="founder-meta">
+              <div class="founder-avatar">DJ</div>
+              <div>
+                <div class="founder-name">Mr. Dilip Jain</div>
+                <div class="founder-role">Founder &#183; Immense</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unique Milestone Journey Timeline -->
+        <div class="journey-header">
+          <span class="vision-kicker">Our Journey</span>
+          <h2>Milestones That Shaped Immense</h2>
+          <p>Step by step, from our first office in Evershine Mall to our expanding corporate headquarters at 9 Business Bay, Malad West.</p>
+        </div>
+
+        <div class="journey-timeline">
+          <!-- Step 1 -->
+          <div class="journey-step journey-step--left">
+            <div class="journey-card">
+              <span class="journey-badge">2020 &#183; Foundation</span>
+              <h3>The Beginning of Immense</h3>
+              <p>
+                <strong>Immense Smart Solution</strong> was founded by <strong>Mr. Dilip Jain</strong>. We started our journey in the real estate sector, building our foundation through hard work, dedication, and a commitment to delivering value.
+              </p>
+            </div>
+            <div class="journey-node">01</div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="journey-step journey-step--right journey-step--navy">
+            <div class="journey-node">02</div>
+            <div class="journey-card">
+              <span class="journey-badge">February &#183; Milestone</span>
+              <h3>A New Milestone</h3>
+              <p>
+                Immense Smart Solution took an important step towards formal business operations with its official company registration, setting the stage for structured growth.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="journey-step journey-step--left">
+            <div class="journey-card">
+              <span class="journey-badge">First Workplace &#183; Malad West</span>
+              <h3>Our First Workplace &#8212; Evershine Mall, Malad</h3>
+              <p>
+                Our initial operations started from <strong>Evershine Mall, Chincholi Bunder, Malad West, Mumbai</strong>. This location holds a special place in our journey as it represents where our growth story began.
+              </p>
+            </div>
+            <div class="journey-node">03</div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="journey-step journey-step--right journey-step--navy">
+            <div class="journey-node">04</div>
+            <div class="journey-card">
+              <span class="journey-badge">2025 &#183; Corporate Expansion</span>
+              <h3>The Birth of Immense Air Private Limited</h3>
+              <p>
+                As our vision expanded, we established <strong>Immense Air Private Limited</strong> in 2025, marking a new chapter in our business journey and strengthening our corporate identity.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="journey-step journey-step--left">
+            <div class="journey-card journey-card--highlight">
+              <span class="journey-badge">Today &#183; Headquarters</span>
+              <h3>Today &#8212; 9 Business Bay, Malad West</h3>
+              <p>
+                Today, we operate from <strong>9 Business Bay, Malad West, Mumbai</strong>, reflecting our continued growth and expanding business operations across India.
+              </p>
+            </div>
+            <div class="journey-node">05</div>
+          </div>
+        </div>
+
+        <!-- Where We Stand Today -->
+        <div class="stand-today-card">
+          <div class="stand-today-grid">
+            <div>
+              <span class="vision-kicker">Enterprise Presence</span>
+              <h2>Where We Stand Today</h2>
+              <p>
+                Over the years, we have built relationships with businesses across different industries and developed a strong presence in enterprise communication solutions.
+              </p>
+              <p>
+                Today, our services include <strong>Bulk SMS, RCS Business Messaging, WhatsApp Business API, IVR, Voice Solutions, and SMPP Connectivity</strong>.
+              </p>
+              <div class="trust-note">
+                We are proud to work with established enterprise clients across different sectors. While we respect the confidentiality of our business relationships and do not publicly disclose client identities, their trust remains an important part of our journey.
+              </div>
+            </div>
+
+            <div class="services-pill-grid">
+              <a href="./sms.html" class="service-pill-box">
+                <span class="service-dot"></span>
+                <span>Bulk SMS</span>
+              </a>
+              <a href="./rcs.html" class="service-pill-box">
+                <span class="service-dot" style="background:#1A73E8;"></span>
+                <span>RCS Business Messaging</span>
+              </a>
+              <a href="./whatsapp.html" class="service-pill-box">
+                <span class="service-dot" style="background:#25D366;"></span>
+                <span>WhatsApp Business API</span>
+              </a>
+              <a href="./products.html?channel=ivr" class="service-pill-box">
+                <span class="service-dot" style="background:#0B2559;"></span>
+                <span>Cloud IVR</span>
+              </a>
+              <a href="./products.html?channel=obd" class="service-pill-box">
+                <span class="service-dot"></span>
+                <span>Voice Solutions (OBD)</span>
+              </a>
+              <a href="./products.html?channel=smpp" class="service-pill-box">
+                <span class="service-dot" style="background:#7C3AED;"></span>
+                <span>SMPP Connectivity</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Looking Ahead -->
+        <div class="looking-ahead-box">
+          <div class="looking-ahead-content">
+            <h2>Looking Ahead</h2>
+            <p>
+              Our journey is still evolving. From our humble beginnings in 2020 to our growing presence today, we continue to focus on innovation, reliable technology, strong partnerships, and sustainable business growth.
+            </p>
+            <div class="looking-ahead-tagline">
+              Immense &#8211; Built on Vision. Driven by Growth. Focused on the Future.
+            </div>
+          </div>
+          <a href="./contact.html" class="btn-primary-orange" style="position:relative;z-index:1;">
+            <span>Connect With Us</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
@@ -298,7 +680,7 @@
 
       <div class="footer-bottom-bar">
         <div class="footer-copy">
-          &copy; 2026 Immense Air. All rights reserved.
+          &copy; 2026 Immense Air Private Limited. All rights reserved.
         </div>
         <div class="footer-bottom-links">
           <a href="./terms.html">Terms &amp; Conditions</a>
