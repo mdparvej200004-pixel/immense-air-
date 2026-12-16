@@ -75,9 +75,9 @@
 
             <div class="products-filter-bar" id="productsFilterBar" role="tablist" aria-label="Filter Immense Air Products">
               <button type="button" class="product-filter-btn active" data-filter="all">All Products</button>
-              <button type="button" class="product-filter-btn" data-filter="sms">Bulk SMS</button>
-              <button type="button" class="product-filter-btn" data-filter="rcs">RCS Messaging</button>
-              <button type="button" class="product-filter-btn" data-filter="whatsapp">Meta WhatsApp API</button>
+              <a href="./sms.html" class="product-filter-btn" style="text-decoration:none;">Bulk SMS</a>
+              <a href="./rcs.html" class="product-filter-btn" style="text-decoration:none;">RCS Messaging</a>
+              <a href="./whatsapp.html" class="product-filter-btn" style="text-decoration:none;">Meta WhatsApp API</a>
               <button type="button" class="product-filter-btn" data-filter="ivr">Cloud IVR</button>
               <button type="button" class="product-filter-btn" data-filter="obd">OBD Voice Blast</button>
               <button type="button" class="product-filter-btn" data-filter="smpp">SMPP Gateway</button>
@@ -92,7 +92,7 @@
       <div class="container">
         <div class="products-showcase-grid" id="productsShowcaseGrid">
           <!-- 1. Bulk SMS -->
-          <article class="product-detail-card product-detail-card--dark" id="product-sms" data-channel="sms">
+          <article class="product-detail-card product-detail-card--dark" id="product-sms" data-channel="sms" onclick="window.location.href='./sms.html'" style="cursor:pointer;">
             <div>
               <div class="product-card-head">
                 <div class="product-card-brand">
@@ -120,7 +120,7 @@
                 <span>DLT Ready</span>
                 <span>SMPP API</span>
               </div>
-              <a href="./index.html#contact" class="btn-primary-orange">
+              <a href="./sms.html" class="btn-primary-orange" onclick="event.stopPropagation()">
                 <span>Launch SMS</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
@@ -131,7 +131,7 @@
           </article>
 
           <!-- 2. RCS Messaging -->
-          <article class="product-detail-card product-detail-card--light" id="product-rcs" data-channel="rcs">
+          <article class="product-detail-card product-detail-card--light" id="product-rcs" data-channel="rcs" onclick="window.location.href='./rcs.html'" style="cursor:pointer;">
             <div>
               <div class="product-card-head">
                 <div class="product-card-brand">
@@ -161,7 +161,7 @@
                 <span>Rich Carousels</span>
                 <span>Action Buttons</span>
               </div>
-              <a href="./index.html#contact" class="btn-primary-orange">
+              <a href="./rcs.html" class="btn-primary-orange" onclick="event.stopPropagation()">
                 <span>Launch RCS</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
@@ -172,7 +172,7 @@
           </article>
 
           <!-- 3. Meta WhatsApp API -->
-          <article class="product-detail-card product-detail-card--light" id="product-whatsapp" data-channel="whatsapp">
+          <article class="product-detail-card product-detail-card--light" id="product-whatsapp" data-channel="whatsapp" onclick="window.location.href='./whatsapp.html'" style="cursor:pointer;">
             <div>
               <div class="product-card-head">
                 <div class="product-card-brand">
@@ -200,7 +200,7 @@
                 <span>AI Chatbots</span>
                 <span>Broadcasts</span>
               </div>
-              <a href="./index.html#contact" class="btn-primary-orange">
+              <a href="./whatsapp.html" class="btn-primary-orange" onclick="event.stopPropagation()">
                 <span>Start WhatsApp</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
