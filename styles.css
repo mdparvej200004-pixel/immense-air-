@@ -6456,3 +6456,72 @@ img {
 .rcs-chip--btn.is-selected .wa-btn-icon {
   filter: brightness(0) invert(1);
 }
+
+
+/* Mobile Floating Bottom Action Pill (Phone Only) */
+.mobile-sticky-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 92px;
+  }
+
+  .mobile-sticky-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    left: 50%;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 400px;
+    padding: 6px 6px 6px 14px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(11, 37, 89, 0.08);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(11, 37, 89, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
+    z-index: 9999;
+    gap: 6px;
+  }
+
+  .mobile-sticky-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    padding: 8px 4px;
+    color: #0b132b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mobile-sticky-divider {
+    width: 1px;
+    height: 20px;
+    background: rgba(11, 37, 89, 0.14);
+    flex-shrink: 0;
+  }
+
+  .mobile-sticky-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 16px;
+    background: #0d1321;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
