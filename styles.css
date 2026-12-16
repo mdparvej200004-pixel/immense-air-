@@ -6671,3 +6671,21 @@ img {
     font-size: 13px;
   }
 }
+
+/* Full-Width Desktop Hero Card (20px left & right margin so hero fills desktop cleanly) */
+@media (min-width: 1025px) {
+  .hero-section .container,
+  .products-hero-section .container {
+    max-width: calc(100% - 40px) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+  .hero-card,
+  .products-hero-card {
+    width: 100%;
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+}
