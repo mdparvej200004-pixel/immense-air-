@@ -12,31 +12,83 @@
   <link rel="stylesheet" href="./styles.css" />
   <style>
     .about-page-wrap {
-      padding: 28px 0 80px;
+      padding: 20px 0 88px;
+    }
+
+    /* Quick Milestone Strip under Hero */
+    .milestone-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: -22px auto 52px;
+      position: relative;
+      z-index: 4;
+    }
+    .milestone-chip {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(11, 37, 89, 0.08);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 30px rgba(11, 37, 89, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .milestone-chip:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(11, 37, 89, 0.12);
+    }
+    .milestone-chip-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255, 81, 0, 0.1);
+      color: #FF5100;
+    }
+    .milestone-chip-icon--navy {
+      background: rgba(11, 37, 89, 0.08);
+      color: #0B2559;
+    }
+    .milestone-chip-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0B2559;
+      line-height: 1.2;
+    }
+    .milestone-chip-lbl {
+      font-size: 12.5px;
+      color: #64748B;
+      font-weight: 500;
     }
 
     /* Founder Vision Banner */
     .vision-banner {
       background: #ffffff;
       border: 1px solid rgba(11, 37, 89, 0.08);
-      border-radius: 28px;
-      padding: 40px 38px;
-      box-shadow: 0 14px 40px rgba(11, 37, 89, 0.06);
+      border-radius: 30px;
+      padding: 44px 40px;
+      box-shadow: 0 16px 44px rgba(11, 37, 89, 0.06);
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 32px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
       align-items: center;
-      margin-bottom: 56px;
+      margin-bottom: 72px;
       position: relative;
       overflow: hidden;
     }
     .vision-banner::after {
       content: "";
       position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 240px;
-      height: 240px;
+      right: -90px;
+      top: -90px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
       background: radial-gradient(circle, rgba(255, 81, 0, 0.12), transparent 70%);
       pointer-events: none;
@@ -56,119 +108,138 @@
       margin-bottom: 16px;
     }
     .vision-banner h2 {
-      margin: 0 0 14px;
-      font-size: clamp(24px, 2.5vw, 32px);
+      margin: 0 0 16px;
+      font-size: clamp(26px, 2.6vw, 34px);
       font-weight: 800;
       color: #0B2559;
-      line-height: 1.2;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
     }
     .vision-banner p {
       margin: 0 0 14px;
-      font-size: 15.5px;
-      line-height: 1.75;
+      font-size: 15.8px;
+      line-height: 1.78;
       color: #475569;
     }
     .vision-banner p:last-child {
       margin-bottom: 0;
     }
     .founder-card {
-      background: linear-gradient(145deg, #0B2559 0%, #143B85 100%);
+      background: linear-gradient(145deg, #07193D 0%, #0B2559 55%, #163E8A 100%);
       color: #ffffff;
-      border-radius: 22px;
-      padding: 30px 26px;
+      border-radius: 24px;
+      padding: 32px 28px;
       position: relative;
       z-index: 1;
-      box-shadow: 0 18px 36px rgba(11, 37, 89, 0.22);
+      box-shadow: 0 22px 44px rgba(11, 37, 89, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .founder-quote-mark {
-      font-size: 48px;
-      line-height: 0.8;
+      font-size: 54px;
+      line-height: 0.75;
       color: #FF5100;
       font-family: Georgia, serif;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .founder-card blockquote {
-      margin: 0 0 20px;
-      font-size: 16px;
+      margin: 0 0 22px;
+      font-size: 16.5px;
       line-height: 1.65;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.94);
+      color: rgba(255, 255, 255, 0.95);
     }
     .founder-meta {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.14);
-      padding-top: 16px;
+      padding-top: 18px;
     }
     .founder-avatar {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      background: #FF5100;
+      background: linear-gradient(135deg, #FF5100, #FF7A33);
       color: #ffffff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(255, 81, 0, 0.35);
     }
     .founder-name {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 700;
       color: #ffffff;
     }
     .founder-role {
-      font-size: 12.5px;
+      font-size: 13px;
       color: rgba(255, 255, 255, 0.72);
     }
 
     /* Section Header */
     .journey-header {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 44px;
+      max-width: 700px;
+      margin: 0 auto 52px;
     }
     .journey-header h2 {
-      margin: 0 0 10px;
-      font-size: clamp(28px, 3vw, 38px);
+      margin: 0 0 12px;
+      font-size: clamp(30px, 3.2vw, 42px);
       font-weight: 800;
       color: #0B2559;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .journey-header p {
       margin: 0;
       font-size: 16px;
       color: #475569;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
-    /* Unique Vertical Winding Journey Timeline */
+    /* Scroll-Animated Vertical Journey Timeline */
     .journey-timeline {
       position: relative;
-      max-width: 960px;
-      margin: 0 auto 72px;
-      padding: 12px 0;
+      max-width: 1000px;
+      margin: 0 auto 80px;
+      padding: 16px 0;
     }
-    .journey-timeline::before {
-      content: "";
+    .journey-line-bg {
       position: absolute;
       left: 50%;
       top: 0;
       bottom: 0;
       width: 4px;
       transform: translateX(-50%);
-      background: linear-gradient(180deg, #FF5100 0%, #0B2559 50%, #FF5100 100%);
+      background: rgba(11, 37, 89, 0.1);
       border-radius: 999px;
-      opacity: 0.22;
+    }
+    .journey-line-fill {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 4px;
+      height: 0%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #FF5100 0%, #0B2559 55%, #FF5100 100%);
+      border-radius: 999px;
+      transition: height 0.15s ease-out;
     }
     .journey-step {
       position: relative;
       display: grid;
-      grid-template-columns: 1fr 72px 1fr;
+      grid-template-columns: 1fr 84px 1fr;
       align-items: center;
-      margin-bottom: 34px;
+      margin-bottom: 42px;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .journey-step.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
     .journey-step:last-child {
       margin-bottom: 0;
@@ -176,43 +247,62 @@
     .journey-node {
       grid-column: 2;
       justify-self: center;
-      width: 48px;
-      height: 48px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       background: #ffffff;
       border: 3px solid #FF5100;
-      box-shadow: 0 0 0 6px rgba(255, 81, 0, 0.12), 0 8px 18px rgba(11, 37, 89, 0.12);
+      box-shadow: 0 0 0 8px rgba(255, 81, 0, 0.12), 0 10px 22px rgba(11, 37, 89, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 13px;
-      color: #0B2559;
+      color: #FF5100;
       z-index: 2;
+      transition: transform 0.3s ease;
+    }
+    .journey-step:hover .journey-node {
+      transform: scale(1.1);
     }
     .journey-step--navy .journey-node {
       border-color: #0B2559;
-      box-shadow: 0 0 0 6px rgba(11, 37, 89, 0.1), 0 8px 18px rgba(11, 37, 89, 0.12);
+      color: #0B2559;
+      box-shadow: 0 0 0 8px rgba(11, 37, 89, 0.1), 0 10px 22px rgba(11, 37, 89, 0.12);
     }
     .journey-card {
       background: #ffffff;
       border: 1px solid rgba(11, 37, 89, 0.08);
-      border-radius: 22px;
-      padding: 26px 26px 24px;
-      box-shadow: 0 10px 28px rgba(11, 37, 89, 0.06);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border-radius: 24px;
+      padding: 30px 28px 28px;
+      box-shadow: 0 12px 32px rgba(11, 37, 89, 0.06);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
     .journey-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 38px rgba(11, 37, 89, 0.11);
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px rgba(11, 37, 89, 0.12);
+      border-color: rgba(255, 81, 0, 0.35);
+    }
+    .journey-watermark {
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 58px;
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(11, 37, 89, 0.04);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.04em;
+    }
+    .journey-card--highlight .journey-watermark {
+      color: rgba(255, 255, 255, 0.07);
     }
     .journey-step--left .journey-card {
       grid-column: 1;
-      text-align: left;
     }
     .journey-step--right .journey-card {
       grid-column: 3;
-      text-align: left;
     }
     .journey-badge {
       display: inline-flex;
@@ -220,11 +310,11 @@
       gap: 6px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       background: rgba(255, 81, 0, 0.1);
       color: #FF5100;
     }
@@ -234,45 +324,54 @@
     }
     .journey-card h3 {
       margin: 0 0 10px;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 800;
       color: #0B2559;
       line-height: 1.3;
+      position: relative;
+      z-index: 1;
     }
     .journey-card p {
       margin: 0;
-      font-size: 14.8px;
-      line-height: 1.7;
+      font-size: 15px;
+      line-height: 1.72;
       color: #475569;
+      position: relative;
+      z-index: 1;
     }
     .journey-card--highlight {
-      background: linear-gradient(135deg, #0B2559 0%, #133880 100%);
+      background: linear-gradient(135deg, #07193D 0%, #0B2559 60%, #153B85 100%);
       border-color: transparent;
       color: #ffffff;
+      box-shadow: 0 22px 48px rgba(11, 37, 89, 0.24);
+    }
+    .journey-card--highlight:hover {
+      border-color: rgba(255, 81, 0, 0.5);
     }
     .journey-card--highlight h3 {
       color: #ffffff;
     }
     .journey-card--highlight p {
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
     }
     .journey-card--highlight .journey-badge {
       background: rgba(255, 81, 0, 0.22);
-      color: #FF8C5A;
+      color: #FF9466;
     }
 
     /* Where We Stand Today */
     .stand-today-card {
-      background: #F8FAFC;
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
       border: 1px solid rgba(11, 37, 89, 0.08);
-      border-radius: 28px;
-      padding: 44px 38px;
-      margin-bottom: 48px;
+      border-radius: 30px;
+      padding: 48px 42px;
+      margin-bottom: 52px;
+      box-shadow: 0 14px 36px rgba(11, 37, 89, 0.05);
     }
     .stand-today-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 32px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
       align-items: center;
     }
     .stand-today-card h2 {
@@ -287,32 +386,36 @@
       line-height: 1.75;
       color: #475569;
     }
-    .stand-today-card p:last-child {
-      margin-bottom: 0;
-    }
     .services-pill-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
     .service-pill-box {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
       background: #ffffff;
       border: 1px solid rgba(11, 37, 89, 0.08);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 18px;
+      padding: 16px 18px;
       text-decoration: none;
       color: #0B2559;
       font-weight: 700;
       font-size: 14.5px;
-      box-shadow: 0 4px 14px rgba(11, 37, 89, 0.04);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 6px 18px rgba(11, 37, 89, 0.04);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .service-pill-box:hover {
-      transform: translateY(-2px);
+      transform: translateY(-3px);
       border-color: #FF5100;
+      box-shadow: 0 12px 24px rgba(255, 81, 0, 0.12);
+    }
+    .service-pill-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
     .service-dot {
       width: 10px;
@@ -321,22 +424,29 @@
       background: #FF5100;
       flex-shrink: 0;
     }
+    .service-arrow {
+      color: #FF5100;
+      font-size: 15px;
+      font-weight: 700;
+    }
     .trust-note {
-      margin-top: 18px;
-      padding: 16px 18px;
+      margin-top: 20px;
+      padding: 18px 20px;
       background: #ffffff;
-      border-left: 4px solid #0B2559;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.65;
+      border: 1px solid rgba(11, 37, 89, 0.08);
+      border-left: 4px solid #FF5100;
+      border-radius: 14px;
+      font-size: 14.2px;
+      line-height: 1.68;
       color: #334155;
+      box-shadow: 0 6px 18px rgba(11, 37, 89, 0.04);
     }
 
     /* Looking Ahead Banner */
     .looking-ahead-box {
-      background: linear-gradient(135deg, #0B2559 0%, #133880 65%, #1E4699 100%);
-      border-radius: 28px;
-      padding: 48px 40px;
+      background: linear-gradient(135deg, #07193D 0%, #0B2559 55%, #163E8A 100%);
+      border-radius: 30px;
+      padding: 52px 44px;
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -345,63 +455,73 @@
       flex-wrap: wrap;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 24px 50px rgba(11, 37, 89, 0.22);
     }
     .looking-ahead-box::before {
       content: "";
       position: absolute;
-      right: -60px;
-      bottom: -60px;
-      width: 240px;
-      height: 240px;
+      right: -70px;
+      bottom: -70px;
+      width: 280px;
+      height: 280px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 81, 0, 0.28), transparent 70%);
+      background: radial-gradient(circle, rgba(255, 81, 0, 0.32), transparent 70%);
       pointer-events: none;
     }
     .looking-ahead-content {
-      max-width: 640px;
+      max-width: 650px;
       position: relative;
       z-index: 1;
     }
     .looking-ahead-content h2 {
       margin: 0 0 12px;
-      font-size: clamp(26px, 2.8vw, 34px);
+      font-size: clamp(28px, 2.8vw, 36px);
       font-weight: 800;
       color: #ffffff;
     }
     .looking-ahead-content p {
-      margin: 0 0 18px;
-      font-size: 15.5px;
-      line-height: 1.7;
+      margin: 0 0 20px;
+      font-size: 15.8px;
+      line-height: 1.72;
       color: rgba(255, 255, 255, 0.88);
     }
     .looking-ahead-tagline {
-      display: inline-block;
-      font-size: 15px;
-      font-weight: 800;
-      color: #FF8C5A;
-      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(255, 81, 0, 0.18);
+      border: 1px solid rgba(255, 140, 90, 0.35);
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #FF9466;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .milestone-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 16px;
+      }
       .vision-banner,
       .stand-today-grid {
         grid-template-columns: 1fr;
         padding: 28px 22px;
       }
-      .journey-timeline::before {
-        left: 24px;
+      .journey-line-bg,
+      .journey-line-fill {
+        left: 26px;
         transform: none;
       }
       .journey-step {
-        grid-template-columns: 48px 1fr;
+        grid-template-columns: 54px 1fr;
         gap: 16px;
         align-items: start;
       }
       .journey-node {
         grid-column: 1;
-        width: 44px;
-        height: 44px;
-        font-size: 12px;
+        width: 48px;
+        height: 48px;
       }
       .journey-step--left .journey-card,
       .journey-step--right .journey-card {
@@ -411,7 +531,12 @@
         grid-template-columns: 1fr;
       }
       .looking-ahead-box {
-        padding: 34px 24px;
+        padding: 36px 24px;
+      }
+    }
+    @media (max-width: 560px) {
+      .milestone-strip {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -464,14 +589,14 @@
           <div class="products-hero-inner">
             <div class="hero-badge">
               <span class="badge-dot" aria-hidden="true"></span>
-              <span>ABOUT US</span>
+              <span>ABOUT IMMENSE</span>
             </div>
             <h1 class="products-hero-title">
               <span class="title-primary">From a Small Beginning</span>
               <span class="title-accent">to a Growing Enterprise.</span>
             </h1>
             <p class="products-hero-sub">
-              Every successful journey begins with a vision. Discover how Immense evolved from a humble start in 2020 into <strong>Immense Air Private Limited</strong> &#8212; a trusted name in enterprise communication solutions.
+              Every successful journey begins with a vision. Discover how Immense evolved from a humble start in 2020 into <strong>Immense Air Private Limited</strong> &#8212; a trusted force in enterprise communication solutions.
             </p>
           </div>
         </div>
@@ -480,6 +605,46 @@
 
     <section class="about-page-wrap">
       <div class="container">
+        <!-- Quick Milestone Highlights -->
+        <div class="milestone-strip">
+          <div class="milestone-chip">
+            <div class="milestone-chip-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="milestone-chip-val">2020</div>
+              <div class="milestone-chip-lbl">Founded by Mr. Dilip Jain</div>
+            </div>
+          </div>
+          <div class="milestone-chip">
+            <div class="milestone-chip-icon milestone-chip-icon--navy">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </div>
+            <div>
+              <div class="milestone-chip-val">2025</div>
+              <div class="milestone-chip-lbl">Immense Air Pvt. Ltd.</div>
+            </div>
+          </div>
+          <div class="milestone-chip">
+            <div class="milestone-chip-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="milestone-chip-val">9 Business Bay</div>
+              <div class="milestone-chip-lbl">Malad West, Mumbai</div>
+            </div>
+          </div>
+          <div class="milestone-chip">
+            <div class="milestone-chip-icon milestone-chip-icon--navy">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div>
+              <div class="milestone-chip-val">6+ Channels</div>
+              <div class="milestone-chip-lbl">Enterprise CPaaS Suite</div>
+            </div>
+          </div>
+        </div>
+
         <!-- Vision & Founder -->
         <div class="vision-banner">
           <div>
@@ -496,7 +661,7 @@
           <div class="founder-card">
             <div class="founder-quote-mark">&#8220;</div>
             <blockquote>
-              Built on Vision. Driven by Growth. Focused on the Future &#8212; delivering reliable enterprise communication that helps businesses connect faster and grow stronger.
+              Immense &#8211; Built on Vision. Driven by Growth. Focused on the Future. Every milestone reflects our commitment to trust, innovation, and lasting partnerships.
             </blockquote>
             <div class="founder-meta">
               <div class="founder-avatar">DJ</div>
@@ -508,34 +673,43 @@
           </div>
         </div>
 
-        <!-- Unique Milestone Journey Timeline -->
+        <!-- Unique Scroll-Animated Milestone Journey Timeline -->
         <div class="journey-header">
           <span class="vision-kicker">Our Journey</span>
           <h2>Milestones That Shaped Immense</h2>
-          <p>Step by step, from our first office in Evershine Mall to our expanding corporate headquarters at 9 Business Bay, Malad West.</p>
+          <p>Scroll through our growth story &#8212; from our first steps in 2020 to our expanding corporate headquarters in Mumbai.</p>
         </div>
 
-        <div class="journey-timeline">
+        <div class="journey-timeline" id="journeyTimeline">
+          <div class="journey-line-bg" aria-hidden="true"></div>
+          <div class="journey-line-fill" id="journeyLineFill" aria-hidden="true"></div>
+
           <!-- Step 1 -->
           <div class="journey-step journey-step--left">
             <div class="journey-card">
+              <div class="journey-watermark">2020</div>
               <span class="journey-badge">2020 &#183; Foundation</span>
               <h3>The Beginning of Immense</h3>
               <p>
                 <strong>Immense Smart Solution</strong> was founded by <strong>Mr. Dilip Jain</strong>. We started our journey in the real estate sector, building our foundation through hard work, dedication, and a commitment to delivering value.
               </p>
             </div>
-            <div class="journey-node">01</div>
+            <div class="journey-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
           </div>
 
           <!-- Step 2 -->
           <div class="journey-step journey-step--right journey-step--navy">
-            <div class="journey-node">02</div>
+            <div class="journey-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+            </div>
             <div class="journey-card">
+              <div class="journey-watermark">FEB</div>
               <span class="journey-badge">February &#183; Milestone</span>
               <h3>A New Milestone</h3>
               <p>
-                Immense Smart Solution took an important step towards formal business operations with its official company registration, setting the stage for structured growth.
+                Immense Smart Solution took an important step towards formal business operations with its official company registration, laying a strong operational base for the future.
               </p>
             </div>
           </div>
@@ -543,20 +717,26 @@
           <!-- Step 3 -->
           <div class="journey-step journey-step--left">
             <div class="journey-card">
+              <div class="journey-watermark">01</div>
               <span class="journey-badge">First Workplace &#183; Malad West</span>
               <h3>Our First Workplace &#8212; Evershine Mall, Malad</h3>
               <p>
                 Our initial operations started from <strong>Evershine Mall, Chincholi Bunder, Malad West, Mumbai</strong>. This location holds a special place in our journey as it represents where our growth story began.
               </p>
             </div>
-            <div class="journey-node">03</div>
+            <div class="journey-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
           </div>
 
           <!-- Step 4 -->
           <div class="journey-step journey-step--right journey-step--navy">
-            <div class="journey-node">04</div>
+            <div class="journey-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+            </div>
             <div class="journey-card">
-              <span class="journey-badge">2025 &#183; Corporate Expansion</span>
+              <div class="journey-watermark">2025</div>
+              <span class="journey-badge">2025 &#183; Corporate Identity</span>
               <h3>The Birth of Immense Air Private Limited</h3>
               <p>
                 As our vision expanded, we established <strong>Immense Air Private Limited</strong> in 2025, marking a new chapter in our business journey and strengthening our corporate identity.
@@ -567,13 +747,16 @@
           <!-- Step 5 -->
           <div class="journey-step journey-step--left">
             <div class="journey-card journey-card--highlight">
+              <div class="journey-watermark">NOW</div>
               <span class="journey-badge">Today &#183; Headquarters</span>
               <h3>Today &#8212; 9 Business Bay, Malad West</h3>
               <p>
                 Today, we operate from <strong>9 Business Bay, Malad West, Mumbai</strong>, reflecting our continued growth and expanding business operations across India.
               </p>
             </div>
-            <div class="journey-node">05</div>
+            <div class="journey-node" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
           </div>
         </div>
 
@@ -596,28 +779,46 @@
 
             <div class="services-pill-grid">
               <a href="./sms.html" class="service-pill-box">
-                <span class="service-dot"></span>
-                <span>Bulk SMS</span>
+                <span class="service-pill-left">
+                  <span class="service-dot"></span>
+                  <span>Bulk SMS</span>
+                </span>
+                <span class="service-arrow">&#8599;</span>
               </a>
               <a href="./rcs.html" class="service-pill-box">
-                <span class="service-dot" style="background:#1A73E8;"></span>
-                <span>RCS Business Messaging</span>
+                <span class="service-pill-left">
+                  <span class="service-dot" style="background:#1A73E8;"></span>
+                  <span>RCS Business Messaging</span>
+                </span>
+                <span class="service-arrow">&#8599;</span>
               </a>
               <a href="./whatsapp.html" class="service-pill-box">
-                <span class="service-dot" style="background:#25D366;"></span>
-                <span>WhatsApp Business API</span>
+                <span class="service-pill-left">
+                  <span class="service-dot" style="background:#25D366;"></span>
+                  <span>WhatsApp Business API</span>
+                </span>
+                <span class="service-arrow">&#8599;</span>
               </a>
               <a href="./products.html?channel=ivr" class="service-pill-box">
-                <span class="service-dot" style="background:#0B2559;"></span>
-                <span>Cloud IVR</span>
+                <span class="service-pill-left">
+                  <span class="service-dot" style="background:#0B2559;"></span>
+                  <span>Cloud IVR</span>
+                </span>
+                <span class="service-arrow">&#8599;</span>
               </a>
               <a href="./products.html?channel=obd" class="service-pill-box">
-                <span class="service-dot"></span>
-                <span>Voice Solutions (OBD)</span>
+                <span class="service-pill-left">
+                  <span class="service-dot"></span>
+                  <span>Voice Solutions (OBD)</span>
+                </span>
+                <span class="service-arrow">&#8599;</span>
               </a>
               <a href="./products.html?channel=smpp" class="service-pill-box">
-                <span class="service-dot" style="background:#7C3AED;"></span>
-                <span>SMPP Connectivity</span>
+                <span class="service-pill-left">
+                  <span class="service-dot" style="background:#7C3AED;"></span>
+                  <span>SMPP Connectivity</span>
+                </span>
+                <span class="service-arrow">&#8599;</span>
               </a>
             </div>
           </div>
@@ -710,6 +911,33 @@
           mobileMenu.setAttribute('aria-hidden', String(!isOpen));
         });
       }
+
+      // Scroll-reveal for Journey Steps + Progressive Timeline Line Fill
+      const steps = document.querySelectorAll('.journey-step');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        }, { threshold: 0.18 });
+        steps.forEach((s) => observer.observe(s));
+      } else {
+        steps.forEach((s) => s.classList.add('is-visible'));
+      }
+
+      const timeline = document.getElementById('journeyTimeline');
+      const lineFill = document.getElementById('journeyLineFill');
+      function updateTimelineProgress() {
+        if (!timeline || !lineFill) return;
+        const rect = timeline.getBoundingClientRect();
+        const winH = window.innerHeight;
+        const progress = Math.min(1, Math.max(0, (winH * 0.65 - rect.top) / rect.height));
+        lineFill.style.height = (progress * 100).toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateTimelineProgress, { passive: true });
+      updateTimelineProgress();
     })();
   </script>
 
