@@ -539,6 +539,153 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Upgraded Split Hero Banner */
+    .about-hero-card {
+      padding: 46px 48px !important;
+      text-align: left !important;
+    }
+    .about-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-hero-left .products-hero-title {
+      text-align: left;
+      margin: 0 0 18px;
+      font-size: clamp(34px, 3.6vw, 48px);
+      line-height: 1.08;
+    }
+    .about-hero-left .products-hero-sub {
+      text-align: left;
+      margin: 0 0 26px;
+      max-width: 560px;
+    }
+    .about-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .about-hero-secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(11, 37, 89, 0.14);
+      color: #0B2559;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .about-hero-secondary-btn:hover {
+      transform: translateY(-2px);
+      border-color: #0B2559;
+      box-shadow: 0 8px 20px rgba(11, 37, 89, 0.08);
+    }
+    .about-hero-visual {
+      background: linear-gradient(145deg, #07193D 0%, #0B2559 60%, #153B85 100%);
+      border-radius: 24px;
+      padding: 26px 24px;
+      color: #ffffff;
+      box-shadow: 0 24px 50px rgba(11, 37, 89, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero-visual::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 81, 0, 0.35), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-visual-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+    }
+    .hero-visual-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .hero-visual-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 81, 0, 0.2);
+      color: #FF9466;
+      border: 1px solid rgba(255, 148, 102, 0.3);
+    }
+    .hero-route-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-route-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-route-item--active {
+      background: rgba(255, 81, 0, 0.16);
+      border-color: rgba(255, 140, 90, 0.35);
+    }
+    .hero-route-year {
+      font-size: 13px;
+      font-weight: 800;
+      color: #FF8C5A;
+      min-width: 44px;
+    }
+    .hero-route-text strong {
+      display: block;
+      font-size: 14px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .hero-route-text span {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+    }
+    @media (max-width: 960px) {
+      .about-hero-card {
+        padding: 32px 22px !important;
+      }
+      .about-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -581,23 +728,70 @@
     <!-- Hero -->
     <section class="products-hero-section">
       <div class="container">
-        <div class="products-hero-card">
+        <div class="products-hero-card about-hero-card">
           <div class="hero-grid-pattern" aria-hidden="true"></div>
           <div class="hero-glow hero-glow--blue" aria-hidden="true"></div>
           <div class="hero-glow hero-glow--orange" aria-hidden="true"></div>
 
-          <div class="products-hero-inner">
-            <div class="hero-badge">
-              <span class="badge-dot" aria-hidden="true"></span>
-              <span>ABOUT IMMENSE</span>
+          <div class="about-hero-grid">
+            <div class="about-hero-left">
+              <div class="hero-badge">
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span>ABOUT IMMENSE &#183; EST. 2020</span>
+              </div>
+              <h1 class="products-hero-title">
+                <span class="title-primary">From a Small Beginning</span>
+                <span class="title-accent">to a Growing Enterprise.</span>
+              </h1>
+              <p class="products-hero-sub">
+                Every successful journey begins with a vision. Discover how Immense evolved from a humble start in 2020 into <strong>Immense Air Private Limited</strong> &#8212; a trusted force in enterprise communication solutions.
+              </p>
+              <div class="about-hero-actions">
+                <a href="#journeyTimeline" class="btn-primary-orange">
+                  <span>Explore Our Journey</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <polyline points="19 12 12 19 5 12" />
+                  </svg>
+                </a>
+                <a href="./contact.html" class="about-hero-secondary-btn">
+                  <span>Book a Demo &#8599;</span>
+                </a>
+              </div>
             </div>
-            <h1 class="products-hero-title">
-              <span class="title-primary">From a Small Beginning</span>
-              <span class="title-accent">to a Growing Enterprise.</span>
-            </h1>
-            <p class="products-hero-sub">
-              Every successful journey begins with a vision. Discover how Immense evolved from a humble start in 2020 into <strong>Immense Air Private Limited</strong> &#8212; a trusted force in enterprise communication solutions.
-            </p>
+
+            <div class="about-hero-visual">
+              <div class="hero-visual-top">
+                <div class="hero-visual-brand">
+                  <img src="./assets/immense-air-logo.jpg" alt="Immense Air" />
+                  <span>Immense Growth Roadmap</span>
+                </div>
+                <span class="hero-visual-pill">2020 &#8594; Today</span>
+              </div>
+              <div class="hero-route-list">
+                <div class="hero-route-item">
+                  <div class="hero-route-year">2020</div>
+                  <div class="hero-route-text">
+                    <strong>Immense Smart Solution</strong>
+                    <span>Founded by Mr. Dilip Jain &#183; Evershine Mall, Malad</span>
+                  </div>
+                </div>
+                <div class="hero-route-item">
+                  <div class="hero-route-year">2025</div>
+                  <div class="hero-route-text">
+                    <strong>Immense Air Private Limited</strong>
+                    <span>Corporate expansion into enterprise CPaaS</span>
+                  </div>
+                </div>
+                <div class="hero-route-item hero-route-item--active">
+                  <div class="hero-route-year">NOW</div>
+                  <div class="hero-route-text">
+                    <strong>9 Business Bay, Malad West</strong>
+                    <span>Bulk SMS &#183; RCS &#183; WhatsApp API &#183; IVR &#183; Voice &#183; SMPP</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
