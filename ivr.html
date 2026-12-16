@@ -822,7 +822,20 @@
                 <svg class="ivr-connector-svg" id="ivrConnectorSvg" aria-hidden="true"></svg>
                 <!-- Left Pop-out Cards OUTSIDE the Phone (Press 1: Sales & Press 2: HR) -->
                 <div class="popout-stack popout-stack--left popout-stack--ivr-left" data-channel="ivr">
-                  <div class="popout-card" data-ivr-card="1">
+                                    <!-- Screen 1 Card: Brand Name -->
+                  <div class="popout-card ivr-screen-hidden" data-ivr-screen="1" data-ivr-s1="brand">
+                    <div class="popout-card-row">
+                      <div>
+                        <div class="popout-kicker">Caller Identity</div>
+                        <div class="popout-title">Verified Brand Name</div>
+                      </div>
+                      <span class="popout-icon-circle popout-icon-circle--blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                      </span>
+                    </div>
+                    <div class="popout-kicker" style="margin-bottom:0">Display <strong>Immense Air</strong> with your verified brand logo on every customer call.</div>
+                  </div>
+                  <div class="popout-card" data-ivr-screen="2" data-ivr-card="1">
                     <div class="popout-connector"></div>
                     <div class="popout-card-row">
                       <div>
@@ -834,7 +847,7 @@
                     <div class="popout-kicker" style="margin-bottom:0">Press 1 to connect directly with our Sales Team for pricing, demos &amp; new inquiries.</div>
                   </div>
 
-                  <div class="popout-card" data-ivr-card="2">
+                  <div class="popout-card" data-ivr-screen="2" data-ivr-card="2">
                     <div class="popout-connector"></div>
                     <div class="popout-card-row">
                       <div>
@@ -858,8 +871,8 @@
 
                     <div class="ivr-dialer-wrap">
                       <div class="ivr-dialer-top">
-                        <div class="ivr-dialer-name">Immense Air</div>
-                        <div class="ivr-dialer-num">+91 1800 120 4455 &nbsp; Maharashtra Mumbai</div>
+                        <div class="ivr-dialer-name" id="ivrBrandName" style="display:inline-flex;align-items:center;gap:5px;"><span>Immense Air</span><svg width="16" height="16" viewBox="0 0 24 24" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="#1D9BF0"/><path d="M8.5 12.3l2.3 2.3 4.8-5.1" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                        <div class="ivr-dialer-num" id="ivrVerifiedNum" style="display:inline-flex;align-items:center;gap:4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#10B981" aria-hidden="true"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm-1.5 14.5l-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg><span>+91 1800 120 4455 &#183; Verified Business</span></div>
                         <div class="ivr-volte-row">
                           <span class="ivr-volte-tag">VoLTE</span>
                           <span id="ivrCallStatusTxt">SIM 1 Calling...</span>
@@ -949,7 +962,20 @@
 
                 <!-- Right Pop-out Cards OUTSIDE the Phone (Press 3: Support & Press 9: Billing) -->
                 <div class="popout-stack popout-stack--right popout-stack--ivr-right" data-channel="ivr">
-                  <div class="popout-card" data-ivr-card="3">
+                                    <!-- Screen 1 Card: Verified Landline Number -->
+                  <div class="popout-card ivr-screen-hidden" data-ivr-screen="1" data-ivr-s1="number">
+                    <div class="popout-card-row">
+                      <div>
+                        <div class="popout-kicker">Trusted Number</div>
+                        <div class="popout-title">Verified Landline &amp; 1800</div>
+                      </div>
+                      <span class="popout-icon-circle popout-icon-circle--orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                      </span>
+                    </div>
+                    <div class="popout-kicker" style="margin-bottom:0">Verified 1800 / Landline business number boosts call pickup rate &amp; prevents spam tags.</div>
+                  </div>
+                  <div class="popout-card" data-ivr-screen="2" data-ivr-card="3">
                     <div class="popout-connector"></div>
                     <div class="popout-card-row">
                       <div>
@@ -961,7 +987,7 @@
                     <div class="popout-kicker" style="margin-bottom:0">Press 3 to connect with our 24&#215;7 Customer Support Desk for instant technical help.</div>
                   </div>
 
-                  <div class="popout-card" data-ivr-card="9">
+                  <div class="popout-card" data-ivr-screen="2" data-ivr-card="9">
                     <div class="popout-connector"></div>
                     <div class="popout-card-row">
                       <div>
@@ -1215,13 +1241,18 @@
       let showingKeypad = true;
       let autoTimer = null;
 
+      const s1Cards = document.querySelectorAll('[data-ivr-screen="1"]');
+      const s2Cards = document.querySelectorAll('[data-ivr-screen="2"]');
+
       function setKeypadMode(show) {
         showingKeypad = show;
         if (controlsEl) controlsEl.classList.toggle('ivr-screen-hidden', show);
         if (keypadEl) keypadEl.classList.toggle('ivr-screen-hidden', !show);
         if (toggleBtn) toggleBtn.classList.toggle('is-active', show);
+        s1Cards.forEach((c) => c.classList.toggle('ivr-screen-hidden', show));
+        s2Cards.forEach((c) => c.classList.toggle('ivr-screen-hidden', !show));
         if (statusTxt) statusTxt.textContent = show ? 'In-Call \u00b7 Keypad' : 'SIM 1 Calling...';
-        if (toastEl && !show) toastEl.textContent = 'Incoming Cloud IVR Call';
+        if (toastEl && !show) toastEl.textContent = 'Verified Business Call';
         if (toastEl && show) toastEl.textContent = '1 Sales \u00b7 2 HR \u00b7 3 Support \u00b7 9 Billing';
         requestAnimationFrame(drawIvrConnectors);
       }
@@ -1267,8 +1298,35 @@
 
       function drawIvrConnectors() {
         if (!stageEl || !svgEl) return;
+        const stageRect1 = stageEl.getBoundingClientRect();
+        if (stageRect1.width === 0 || stageRect1.height === 0) return;
+        const scX1 = stageEl.offsetWidth / stageRect1.width;
+        const scY1 = stageEl.offsetHeight / stageRect1.height;
+
         if (!showingKeypad) {
-          svgEl.innerHTML = '';
+          const s1Pairs = [
+            { cardSel: '[data-ivr-s1="brand"]', targetSel: '#ivrBrandName', side: 'left' },
+            { cardSel: '[data-ivr-s1="number"]', targetSel: '#ivrVerifiedNum', side: 'right' },
+          ];
+          let html1 = '';
+          s1Pairs.forEach(({ cardSel, targetSel, side }) => {
+            const card = stageEl.querySelector(cardSel);
+            const tgt = stageEl.querySelector(targetSel);
+            if (!card || !tgt) return;
+            const cRect = card.getBoundingClientRect();
+            const tRect = tgt.getBoundingClientRect();
+            if (cRect.width === 0 || tRect.width === 0) return;
+            const x1 = ((side === 'left' ? cRect.right : cRect.left) - stageRect1.left) * scX1;
+            const y1 = ((cRect.top + cRect.height / 2) - stageRect1.top) * scY1;
+            const x2 = ((side === 'left' ? tRect.left - 8 : tRect.right + 8) - stageRect1.left) * scX1;
+            const y2 = ((tRect.top + tRect.height / 2) - stageRect1.top) * scY1;
+            const midX = side === 'left' ? x1 + (x2 - x1) * 0.45 : x1 - (x1 - x2) * 0.45;
+            const d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${midX.toFixed(1)} ${y1.toFixed(1)}, ${midX.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+            html1 += `<path class="ivr-conn-path is-active" d="${d}" />`;
+            html1 += `<circle class="ivr-conn-dot" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4" />`;
+            html1 += `<circle class="ivr-conn-dot" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="4.5" />`;
+          });
+          svgEl.innerHTML = html1;
           return;
         }
         const stageRect = stageEl.getBoundingClientRect();
