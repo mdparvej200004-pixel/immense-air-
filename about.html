@@ -589,25 +589,27 @@
       border-color: #0B2559;
       box-shadow: 0 8px 20px rgba(11, 37, 89, 0.08);
     }
+
+    /* Premium Light-Glass Interactive Roadmap Visual */
     .about-hero-visual {
-      background: linear-gradient(145deg, #07193D 0%, #0B2559 60%, #153B85 100%);
-      border-radius: 24px;
-      padding: 26px 24px;
-      color: #ffffff;
-      box-shadow: 0 24px 50px rgba(11, 37, 89, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(160deg, rgba(255,255,255,0.98) 0%, rgba(244,247,255,0.95) 100%);
+      border-radius: 26px;
+      padding: 26px 24px 22px;
+      color: #0B2559;
+      box-shadow: 0 24px 60px rgba(11, 37, 89, 0.11), 0 4px 14px rgba(11, 37, 89, 0.05);
+      border: 1px solid rgba(11, 37, 89, 0.08);
       position: relative;
       overflow: hidden;
     }
     .about-hero-visual::before {
       content: "";
       position: absolute;
-      right: -40px;
-      top: -40px;
-      width: 160px;
-      height: 160px;
+      right: -50px;
+      top: -50px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 81, 0, 0.35), transparent 70%);
+      background: radial-gradient(circle, rgba(255, 81, 0, 0.14), transparent 70%);
       pointer-events: none;
     }
     .hero-visual-top {
@@ -615,6 +617,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(11, 37, 89, 0.07);
       position: relative;
       z-index: 1;
     }
@@ -622,61 +626,135 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 14px;
-      color: #ffffff;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #0B2559;
     }
     .hero-visual-brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       object-fit: cover;
+      box-shadow: 0 4px 10px rgba(11, 37, 89, 0.12);
     }
     .hero-visual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11.5px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(255, 81, 0, 0.2);
-      color: #FF9466;
-      border: 1px solid rgba(255, 148, 102, 0.3);
+      background: rgba(255, 81, 0, 0.1);
+      color: #FF5100;
+    }
+    .hero-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FF5100;
+      box-shadow: 0 0 0 4px rgba(255, 81, 0, 0.2);
+      animation: heroPulse 1.8s infinite;
+    }
+    @keyframes heroPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 81, 0, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(255, 81, 0, 0); }
     }
     .hero-route-list {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      position: relative;
+      gap: 14px;
+      padding-left: 26px;
       z-index: 1;
     }
+    .hero-route-list::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 16px;
+      bottom: 16px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(11,37,89,0.2) 0%, #FF5100 100%);
+      border-radius: 999px;
+    }
     .hero-route-item {
+      position: relative;
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 13px 15px;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #ffffff;
+      border: 1px solid rgba(11, 37, 89, 0.08);
+      box-shadow: 0 4px 12px rgba(11, 37, 89, 0.03);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .hero-route-item:hover {
+      transform: translateX(4px);
+      border-color: rgba(255, 81, 0, 0.35);
+      box-shadow: 0 10px 22px rgba(11, 37, 89, 0.08);
+    }
+    .hero-route-item::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #0B2559;
+      z-index: 2;
     }
     .hero-route-item--active {
-      background: rgba(255, 81, 0, 0.16);
-      border-color: rgba(255, 140, 90, 0.35);
+      background: linear-gradient(135deg, #0B2559 0%, #153B85 100%);
+      border-color: transparent;
+      box-shadow: 0 12px 26px rgba(11, 37, 89, 0.22);
     }
-    .hero-route-year {
-      font-size: 13px;
-      font-weight: 800;
-      color: #FF8C5A;
-      min-width: 44px;
+    .hero-route-item--active::before {
+      background: #FF5100;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(255, 81, 0, 0.25);
+    }
+    .hero-route-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .hero-route-text strong {
       display: block;
-      font-size: 14px;
-      color: #ffffff;
-      font-weight: 700;
+      font-size: 14.5px;
+      color: #0B2559;
+      font-weight: 800;
     }
     .hero-route-text span {
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.72);
+      color: #64748B;
+      font-weight: 500;
     }
+    .hero-route-item--active .hero-route-text strong {
+      color: #ffffff;
+    }
+    .hero-route-item--active .hero-route-text span {
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .hero-route-year {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 37, 89, 0.07);
+      color: #0B2559;
+      flex-shrink: 0;
+    }
+    .hero-route-item--active .hero-route-year {
+      background: #FF5100;
+      color: #ffffff;
+    }
+
     @media (max-width: 960px) {
       .about-hero-card {
         padding: 32px 22px !important;
@@ -766,29 +844,29 @@
                   <img src="./assets/immense-air-logo.jpg" alt="Immense Air" />
                   <span>Immense Growth Roadmap</span>
                 </div>
-                <span class="hero-visual-pill">2020 &#8594; Today</span>
+                <span class="hero-visual-pill"><span class="hero-live-dot"></span>2020 &#8594; Today</span>
               </div>
               <div class="hero-route-list">
                 <div class="hero-route-item">
-                  <div class="hero-route-year">2020</div>
                   <div class="hero-route-text">
                     <strong>Immense Smart Solution</strong>
                     <span>Founded by Mr. Dilip Jain &#183; Evershine Mall, Malad</span>
                   </div>
+                  <div class="hero-route-year">2020</div>
                 </div>
                 <div class="hero-route-item">
-                  <div class="hero-route-year">2025</div>
                   <div class="hero-route-text">
                     <strong>Immense Air Private Limited</strong>
                     <span>Corporate expansion into enterprise CPaaS</span>
                   </div>
+                  <div class="hero-route-year">2025</div>
                 </div>
                 <div class="hero-route-item hero-route-item--active">
-                  <div class="hero-route-year">NOW</div>
                   <div class="hero-route-text">
                     <strong>9 Business Bay, Malad West</strong>
-                    <span>Bulk SMS &#183; RCS &#183; WhatsApp API &#183; IVR &#183; Voice &#183; SMPP</span>
+                    <span>Bulk SMS &#183; RCS &#183; WhatsApp &#183; IVR &#183; Voice &#183; SMPP</span>
                   </div>
+                  <div class="hero-route-year">TODAY</div>
                 </div>
               </div>
             </div>
