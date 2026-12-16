@@ -6525,3 +6525,33 @@ img {
     flex-shrink: 0;
   }
 }
+
+
+/* Footer Security Certification Badges (SOC 2 & ISO 27001) */
+.footer-cert-badges {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.footer-cert-img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 4px 8px;
+  border: 1px solid rgba(11, 37, 89, 0.08);
+  box-shadow: 0 4px 12px rgba(11, 37, 89, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.footer-cert-img:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(11, 37, 89, 0.1);
+}
+@media (max-width: 600px) {
+  .footer-cert-img {
+    height: 46px;
+  }
+}
