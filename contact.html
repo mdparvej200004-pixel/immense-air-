@@ -113,7 +113,7 @@
                   </div>
                   <div>
                     <div class="contact-meta-label">Email Support</div>
-                    <div class="contact-meta-value">support@immenseair.in</div>
+                    <div class="contact-meta-value"><a href="mailto:mumbai@immensesmartsolutions.com" class="contact-meta-link">mumbai@immensesmartsolutions.com</a></div>
                   </div>
                 </div>
 
@@ -125,7 +125,7 @@
                   </div>
                   <div>
                     <div class="contact-meta-label">Sales &amp; Onboarding</div>
-                    <div class="contact-meta-value">+91 98765 43210</div>
+                    <div class="contact-meta-value"><a href="tel:+918097018757" class="contact-meta-link">+91 80970 18757</a></div>
                   </div>
                 </div>
 
@@ -138,7 +138,7 @@
                   </div>
                   <div>
                     <div class="contact-meta-label">Business Hours</div>
-                    <div class="contact-meta-value">Mon – Sat, 9:30 AM – 8:00 PM IST</div>
+                    <div class="contact-meta-value">Mon &#8211; Sat, 9:30 AM &#8211; 8:00 PM IST</div>
                   </div>
                 </div>
               </div>
@@ -200,6 +200,15 @@
                 <textarea id="messageBox" name="message" rows="4" placeholder="Tell us your estimated monthly volume or integration needs..."></textarea>
               </div>
 
+              <div class="contact-optin-box">
+                <label class="contact-optin-label" for="optInConsent">
+                  <input type="checkbox" id="optInConsent" name="optInConsent" class="contact-optin-checkbox" required />
+                  <span class="contact-optin-text">
+                    <strong>Communication Opt-In:</strong> I agree to receive calls, SMS, RCS, WhatsApp messages, and email updates or promotional offers from <strong>Immense Air Pvt. Ltd.</strong> (including numbers registered on DND/NDNC). I accept the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms &amp; Conditions</a>. Reply <strong>STOP</strong> anytime to opt out.
+                  </span>
+                </label>
+              </div>
+
               <button type="submit" class="btn-primary-orange contact-submit-btn">
                 <span>Send Inquiry</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -229,7 +238,7 @@
             Enterprise CPaaS &amp; omnichannel messaging platform built for high-deliverability Indian &amp; global campaigns.
           </p>
           <a href="/contact" class="footer-contact-pill">
-            <span>support@immenseair.in</span>
+            <span>mumbai@immensesmartsolutions.com</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
@@ -320,12 +329,19 @@
           const name = form.fullName.value.trim();
           const email = form.workEmail.value.trim();
           const phone = form.phone.value.trim();
+          const optIn = document.getElementById('optInConsent');
           if (!name || !email || !phone) {
             statusEl.textContent = 'Please fill in your name, work email, and phone number.';
             statusEl.className = 'contact-form-status is-error';
             return;
           }
-          statusEl.textContent = `Thank you, ${name}! Our Immense Air team will contact you shortly on ${phone}.`;
+          if (optIn && !optIn.checked) {
+            statusEl.textContent = 'Please check the opt-in consent box to receive communication from Immense Air.';
+            statusEl.className = 'contact-form-status is-error';
+            optIn.focus();
+            return;
+          }
+          statusEl.textContent = `Thank you, ${name}! Your opt-in request has been noted. Our Immense Air team will contact you shortly on ${phone}.`;
           statusEl.className = 'contact-form-status is-success';
           form.reset();
         });
